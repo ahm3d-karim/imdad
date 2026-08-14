@@ -1,0 +1,596 @@
+{
+  "schemes": [
+    {
+      "id": "kafalat",
+      "name": "BISP Kafalat",
+      "nameUr": "بے نظیر کفالت",
+      "provider": "BISP (federal)",
+      "category": "cash",
+      "depth": "deep",
+      "benefit": "Quarterly cash transfer paid to eligible women",
+      "benefitUr": "اہل خواتین کو سہ ماہی نقد امداد",
+      "annualValuePkr": 42000,
+      "valueNote": "Rs 10,500 per quarter at the latest notified rate",
+      "confidence": "eligible",
+      "criteria": [
+        "Woman (18+) in the household with a CNIC",
+        "Household on the NSER poverty list (income under Rs 60,000 per month is the working proxy)",
+        "Not already a Kafalat beneficiary"
+      ],
+      "questions": [
+        {
+          "q": "female_widow",
+          "match": "in",
+          "value": ["An adult woman", "A widow"],
+          "reason": "Woman (18+) in the household"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "reason": "Household income under Rs 60,000 per month"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Check NSER status: send CNIC by SMS to 8171, or check 8171.bisp.gov.pk",
+          "Take the SMS result to the nearest BISP tehsil office",
+          "Register with the woman's CNIC and the household head's details"
+        ],
+        "sms": "8171",
+        "portal": "https://www.bisp.gov.pk/",
+        "documents": ["CNIC", "8171 SMS result if checked"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.bisp.gov.pk/"
+    },
+    {
+      "id": "taleem",
+      "name": "Taleem Wazaif",
+      "nameUr": "تعلیم وظائف",
+      "provider": "BISP (federal)",
+      "category": "education",
+      "depth": "deep",
+      "benefit": "Quarterly education stipend per enrolled child, paid to the mother",
+      "benefitUr": "اسکول جانے والے ہر بچے کے لیے سہ ماہی تعلیمی وظیفہ، ماں کو ادا کیا جاتا ہے",
+      "annualValuePkr": 8000,
+      "valueNote": "Per child per year (Rs 6,000 to 12,000 depending on level and gender)",
+      "confidence": "eligible",
+      "criteria": [
+        "Child aged 5 to 16 enrolled in school with at least 70% attendance",
+        "Household on the BISP (NSER) list, Kafalat families first",
+        "Enrollment verified at the school"
+      ],
+      "questions": [
+        {
+          "q": "kids_in_school",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Children enrolled in school"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "soft": true,
+          "reason": "Household income under Rs 60,000 per month",
+          "failReason": "Household income above Rs 60,000 per month",
+          "missingReason": "Household income not confirmed"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "soft": true,
+          "reason": "Family confirmed on the BISP (NSER) list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "BISP registration not confirmed yet, the stipend follows Kafalat families"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Confirm each child is enrolled with 70% attendance",
+          "Check the family's NSER status: SMS CNIC to 8171",
+          "Collect the registration form from the school or the tehsil BISP office"
+        ],
+        "sms": "8171",
+        "portal": "https://www.bisp.gov.pk/",
+        "documents": ["CNIC", "Child's B-form", "School enrollment proof"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.bisp.gov.pk/"
+    },
+    {
+      "id": "nashonuma",
+      "name": "Benazir Nashonuma",
+      "nameUr": "بینظیر نشوونما",
+      "provider": "BISP (federal)",
+      "category": "health",
+      "depth": "deep",
+      "benefit": "Quarterly nutrition stipend for pregnant and nursing women and children under 2",
+      "benefitUr": "حاملہ، دودھ پلانے والی خواتین اور 2 سال سے کم عمر بچوں کے لیے سہ ماہی غذائیت وظیفہ",
+      "annualValuePkr": 8000,
+      "valueNote": "Per mother-child pair per year (Rs 2,000 per quarter after verified visits)",
+      "confidence": "eligible",
+      "criteria": [
+        "Pregnant woman or child under 2 in the household",
+        "Household on the NSER poverty list",
+        "Regular checkups at a Nashonuma center"
+      ],
+      "questions": [
+        {
+          "q": "pregnant_lactating",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Pregnant or nursing a child under 2"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "soft": true,
+          "reason": "Household income under Rs 60,000 per month",
+          "failReason": "Household income above Rs 60,000 per month",
+          "missingReason": "Household income not confirmed"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "soft": true,
+          "reason": "Family confirmed on the NSER list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "NSER status not confirmed"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Visit the nearest Benazir Nashonuma center (tehsil hospital or BISP center)",
+          "Register the mother and the child under 2",
+          "Attend the quarterly checkups, the stipend follows each verified visit"
+        ],
+        "sms": "8171",
+        "portal": "https://www.bisp.gov.pk/",
+        "documents": ["CNIC", "Pregnancy record or child's B-form"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.bisp.gov.pk/"
+    },
+    {
+      "id": "sehat",
+      "name": "Sehat Sahulat Card",
+      "nameUr": "صحت سہولت کارڈ",
+      "provider": "Federal, run through State Life (Punjab: universal)",
+      "category": "health",
+      "depth": "deep",
+      "benefit": "Free inpatient treatment at empaneled hospitals for the whole family",
+      "benefitUr": "رجسٹرڈ ہسپتالوں میں پورے خاندان کا مفت علاج",
+      "annualValuePkr": null,
+      "valueNote": "Rs 1,000,000 per family per year, inpatient cover, not cash",
+      "confidence": "eligible",
+      "criteria": [
+        "All citizens with a valid CNIC",
+        "Punjab households are covered under the universal phase"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "in",
+          "value": ["Punjab", "Sindh", "KPK", "Balochistan", "Islamabad"],
+          "reason": "Province with active Sehat Sahulat coverage"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Check card status at sehatsahulat.pk with your CNIC",
+          "Use the card at any empaneled hospital for inpatient treatment",
+          "Punjab households are auto-enrolled, recheck the portal before a hospital visit"
+        ],
+        "portal": "https://www.sehatsahulat.pk/",
+        "documents": ["CNIC"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.sehatsahulat.pk/"
+    },
+    {
+      "id": "zakat",
+      "name": "Zakat (provincial zakat councils)",
+      "nameUr": "زکوة",
+      "provider": "Provincial zakat councils (Punjab, Sindh, KPK, Balochistan)",
+      "category": "cash",
+      "depth": "deep",
+      "benefit": "One-off cash assistance for destitute households",
+      "benefitUr": "نادار خاندانوں کے لیے ایک بار نقد امداد",
+      "annualValuePkr": null,
+      "valueNote": "One-off grant, amount set by the local zakat council",
+      "confidence": "check",
+      "capStatus": "check",
+      "capReason": "Final approval rests with the local zakat council, this tool cannot grant it",
+      "criteria": [
+        "Verified as needy by the local zakat council",
+        "Not already on a zakat payroll",
+        "CNIC and proof of need"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "in",
+          "value": ["Punjab", "Sindh", "KPK", "Balochistan", "Islamabad"],
+          "soft": true,
+          "reason": "Province with active zakat councils"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "soft": true,
+          "reason": "Low household income",
+          "failReason": "Household income above Rs 60,000 per month",
+          "missingReason": "Household income not confirmed"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "reason": "On the council's needy list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "Eligibility is verified by the local zakat council, not by this tool"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Get a form from the district zakat council office",
+          "Submit CNIC, proof of income, and proof of need",
+          "The council approves or rejects, disbursement is one-off"
+        ],
+        "portal": "https://pzc.punjab.gov.pk/",
+        "documents": ["CNIC", "Proof of income", "Proof of need"]
+      },
+      "updated": "2026-08",
+      "source": "https://pzc.punjab.gov.pk/"
+    },
+    {
+      "id": "himmat",
+      "name": "Punjab Himmat Card",
+      "nameUr": "ہمت کارڈ",
+      "provider": "Punjab Social Protection Authority",
+      "category": "disability",
+      "depth": "deep",
+      "benefit": "Monthly stipend for persons with disability",
+      "benefitUr": "معذور افراد کے لیے ماہانہ وظیفہ",
+      "annualValuePkr": 24000,
+      "valueNote": "Rs 2,000 per month",
+      "confidence": "eligible",
+      "criteria": [
+        "Punjab resident with CNIC",
+        "Disability certified by the Punjab assessment board",
+        "Registered with the Punjab Social Protection Authority"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "Himmat Card is a Punjab program"
+        },
+        {
+          "q": "disability",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Household member with disability"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Get a disability certificate from the Punjab assessment board",
+          "Apply at himmatcard.punjab.gov.pk or the district social welfare office",
+          "The monthly stipend is transferred to the registered account"
+        ],
+        "portal": "https://himmatcard.punjab.gov.pk/",
+        "documents": ["CNIC", "Disability certificate"]
+      },
+      "updated": "2026-08",
+      "source": "https://himmatcard.punjab.gov.pk/"
+    },
+    {
+      "id": "kisan",
+      "name": "CM Punjab Kisan Card",
+      "nameUr": "کسان کارڈ",
+      "provider": "Government of Punjab",
+      "category": "agriculture",
+      "depth": "deep",
+      "benefit": "Interest-free input support for farmers, paid through registered dealers",
+      "benefitUr": "کسانوں کے لیے بلا سود زرعی سامان کی سہولت",
+      "annualValuePkr": 150000,
+      "valueNote": "Input support limit per year, interest-free",
+      "confidence": "eligible",
+      "criteria": [
+        "Farmer in Punjab, own or leased land",
+        "Valid land record (fard)",
+        "Registered via the Kisan portal or a partner bank"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "Kisan Card is a Punjab program"
+        },
+        {
+          "q": "farmer_land",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Household farms land"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Verify your land record (fard) at the tehsil office",
+          "Apply at the Punjab Kisan Card portal or a partner bank",
+          "Use the card for inputs at registered dealers"
+        ],
+        "portal": "https://kisan.punjab.gov.pk/",
+        "documents": ["CNIC", "Land record (fard)"]
+      },
+      "updated": "2026-08",
+      "source": "https://kisan.punjab.gov.pk/"
+    },
+    {
+      "id": "eobi",
+      "name": "EOBI pension",
+      "nameUr": "ای او بی آئی پنشن",
+      "provider": "Employees' Old-Age Benefits Institution (federal)",
+      "category": "pension",
+      "depth": "deep",
+      "benefit": "Monthly pension after retirement from a registered job, survivor pension for widows",
+      "benefitUr": "رجسٹرڈ ملازمت سے ریٹائرمنٹ کے بعد ماہانہ پنشن، بیوہ کے لیے ورثاء پنشن",
+      "annualValuePkr": 120000,
+      "valueNote": "Minimum pension rate (Rs 10,000 per month), depends on contributions",
+      "confidence": "eligible",
+      "criteria": [
+        "Formal employment registered with EOBI, or widow of a registered worker",
+        "Retirement age reached (60 for men, 55 for women) or claim filed",
+        "Contributions paid, 15 years for the full pension"
+      ],
+      "questions": [
+        {
+          "q": "formal_employment",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Formal, registered employment"
+        },
+        {
+          "q": "age_over_60",
+          "match": "eq",
+          "value": "Yes",
+          "soft": true,
+          "reason": "Household member 60 or older",
+          "failReason": "No one in the household is 60 or older",
+          "missingReason": "Age not confirmed, pension age is 60 for men and 55 for women"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Gather the employment and contribution record",
+          "File the pension claim at the nearest EOBI regional office",
+          "Pension is paid monthly to the registered bank account"
+        ],
+        "portal": "https://www.eobi.gov.pk/",
+        "documents": ["CNIC", "Employment and contribution record"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.eobi.gov.pk/"
+    },
+    {
+      "id": "nigehban",
+      "name": "Punjab Nigehban Ramzan Package",
+      "nameUr": "نگہبان رمضان پیکیج",
+      "provider": "Government of Punjab",
+      "category": "food",
+      "depth": "light",
+      "benefit": "One-off cash assistance during Ramadan for eligible households",
+      "benefitUr": "رمضان کے دوران اہل خاندانوں کے لیے ایک بار نقد امداد",
+      "annualValuePkr": 10000,
+      "valueNote": "One-off, paid during Ramadan",
+      "confidence": "likely",
+      "capStatus": "likely",
+      "capReason": "Payment follows the provincial eligible list, verify before Ramadan",
+      "criteria": [
+        "Punjab resident",
+        "Household on the provincial eligible list (poor households)",
+        "Checked via the Nigehban portal or SMS before disbursement"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "Nigehban is a Punjab program"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "soft": true,
+          "reason": "Low household income",
+          "failReason": "Household income above Rs 60,000 per month",
+          "missingReason": "Household income not confirmed"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "soft": true,
+          "reason": "On the poverty list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "Poverty list status not confirmed"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Check the eligible list at nigehban.punjab.gov.pk with your CNIC",
+          "Receive the cash during Ramadan at the nearest distribution point",
+          "The amount is one-off per year"
+        ],
+        "portal": "https://nigehban.punjab.gov.pk/",
+        "documents": ["CNIC"]
+      },
+      "updated": "2026-08",
+      "source": "https://nigehban.punjab.gov.pk/"
+    },
+    {
+      "id": "mazdoor",
+      "name": "Punjab Mazdoor Card",
+      "nameUr": "مزدور کارڈ",
+      "provider": "Government of Punjab",
+      "category": "health",
+      "depth": "light",
+      "benefit": "Health cover and grants for daily-wage and informal workers",
+      "benefitUr": "روزگار اور غیر رسمی مزدوروں کے لیے صحت امداد اور گرانٹس",
+      "annualValuePkr": null,
+      "valueNote": "Health cover up to Rs 500,000 plus death and marriage grants",
+      "confidence": "likely",
+      "criteria": [
+        "Daily-wage or informal worker in Punjab",
+        "Registered with the Labor Department or via the portal",
+        "Registration renewed each year"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "Mazdoor Card is a Punjab program"
+        },
+        {
+          "q": "formal_employment",
+          "match": "in",
+          "value": ["No"],
+          "reason": "No formal, registered job"
+        },
+        {
+          "q": "income_bracket",
+          "match": "lte",
+          "value": 60000,
+          "soft": true,
+          "reason": "Low household income",
+          "failReason": "Household income above Rs 60,000 per month",
+          "missingReason": "Household income not confirmed"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "soft": true,
+          "reason": "On the poverty list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "Labor Department registration not confirmed"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Register at mazdoocard.punjab.gov.pk with your CNIC",
+          "Coverage starts after verification",
+          "Renew the registration every year to keep the card active"
+        ],
+        "portal": "https://mazdoocard.punjab.gov.pk/",
+        "documents": ["CNIC"]
+      },
+      "updated": "2026-08",
+      "source": "https://mazdoocard.punjab.gov.pk/"
+    },
+    {
+      "id": "peef",
+      "name": "Punjab Educational Endowment Fund",
+      "nameUr": "تعلیمی وقف فنڈ",
+      "provider": "Government of Punjab",
+      "category": "education",
+      "depth": "light",
+      "benefit": "Scholarships for students from school to university",
+      "benefitUr": "اسکول سے یونیورسٹی تک طلبہ کے لیے وظائف",
+      "annualValuePkr": 100000,
+      "valueNote": "Up to Rs 100,000 per year, varies by tier and merit",
+      "confidence": "likely",
+      "capStatus": "likely",
+      "capReason": "Scholarships are competitive, selection follows merit and need",
+      "criteria": [
+        "Punjab resident student",
+        "Enrolled in a recognized institution",
+        "Need-based with merit, selection is competitive"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "PEEF is a Punjab fund"
+        },
+        {
+          "q": "kids_in_school",
+          "match": "eq",
+          "value": "Yes",
+          "reason": "Children enrolled in school"
+        },
+        {
+          "q": "nser_checked",
+          "match": "in",
+          "value": ["Yes, we are registered"],
+          "soft": true,
+          "reason": "Family on the poverty list",
+          "failReason": "NSER check returned not eligible",
+          "missingReason": "Need-based status not confirmed"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Apply through the institution's financial aid office",
+          "The institution forwards the application to PEEF",
+          "Results are published online after merit and need review"
+        ],
+        "portal": "https://www.peef.org.pk/",
+        "documents": ["CNIC", "Enrollment proof", "Marks and merit record"]
+      },
+      "updated": "2026-08",
+      "source": "https://www.peef.org.pk/"
+    },
+    {
+      "id": "roshan",
+      "name": "Roshan Gharana solar program",
+      "nameUr": "روشن گھرانہ",
+      "provider": "Government of Punjab",
+      "category": "energy",
+      "depth": "light",
+      "benefit": "Free solar system for households with low electricity use",
+      "benefitUr": "کم بجلی استعمال کرنے والے گھروں کے لیے مفت سولر سسٹم",
+      "annualValuePkr": null,
+      "valueNote": "Free solar system, one-off, phased district rollout",
+      "confidence": "check",
+      "capStatus": "check",
+      "capReason": "Rollout is phased by district and usage tier, this tool cannot check your meter",
+      "criteria": [
+        "Punjab resident",
+        "Household electricity use within the program tier (up to 200 units)",
+        "Selected in the phased rollout list"
+      ],
+      "questions": [
+        {
+          "q": "province",
+          "match": "eq",
+          "value": "Punjab",
+          "reason": "Roshan Gharana is a Punjab program"
+        }
+      ],
+      "apply": {
+        "steps": [
+          "Check the rollout list at roshangharana.punjab.gov.pk with CNIC and meter number",
+          "Eligible households receive the system through the distribution company",
+          "The rollout is phased by district"
+        ],
+        "portal": "https://roshangharana.punjab.gov.pk/",
+        "documents": ["CNIC", "Electricity bill or meter number"]
+      },
+      "updated": "2026-08",
+      "source": "https://roshangharana.punjab.gov.pk/"
+    }
+  ]
+}

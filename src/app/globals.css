@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+/* IMDAD design tokens. Palette per CONTRACT.md: 2 core colors (deep green,
+   off-white) + 1 accent (gold). Neutrals (ink/line) are tints of the cores.
+   Light-only theme (contract: R-21 reason on file).
+   --line at #75887b is 3.77:1 vs white so 2px component boundaries pass
+   WCAG 1.4.11 non-text contrast (checked with contrast-check.py). */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf9f6;
+  --foreground: #01411c;
+  --ink: #1b2a20;
+  --ink-soft: #4c5b51;
+  --line: #75887b;
+  --green: #01411c;
+  --green-soft: #e6f4ea;
+  --gold: #c9a227;
+  --card: #ffffff;
+
+  --badge-eligible-bg: #e6f4ea;
+  --badge-eligible-text: #0b5d2e;
+  --badge-likely-bg: #fdf3e3;
+  --badge-likely-text: #8a4b08;
+  --badge-check-bg: #eef1f4;
+  --badge-check-text: #3f4b5a;
+
+  /* functional status colors (not brand): error messaging */
+  --error: #b3261e;
+  --error-bg: #fdecea;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-gold: var(--gold);
+  --color-card: var(--card);
+
+  --color-badge-eligible-bg: var(--badge-eligible-bg);
+  --color-badge-eligible-text: var(--badge-eligible-text);
+  --color-badge-likely-bg: var(--badge-likely-bg);
+  --color-badge-likely-text: var(--badge-likely-text);
+  --color-badge-check-bg: var(--badge-check-bg);
+  --color-badge-check-text: var(--badge-check-text);
+
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-urdu: var(--font-nastaliq), "Noto Nastaliq Urdu", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Urdu mode: switch the whole app to Nastaliq and give it room to breathe.
+   Nastaliq needs a taller line-height than Latin type. */
+html[lang="ur"] body {
+  font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+  line-height: 1.9;
+}
+
+/* R-32: visible keyboard focus. Deep green ring on light surfaces (contrast
+   vs off-white ~13.6:1). On the deep green primary button the ring flips to
+   gold (gold vs green ~6.7:1). Never `outline: none` without a replacement. */
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.btn-primary:focus-visible,
+a.btn-primary:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Identity motif, one place to change it: the "79" green chip with gold
+   numeral and gold star. Gold on deep green passes WCAG for large text. */
+.motif-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green);
+  color: var(--gold);
+  border-radius: 0.625rem;
+  padding: 0.375rem 0.75rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Second half of the motif: the green/gold double rule. */
+.double-rule {
+  border-bottom: 3px solid var(--green);
+  position: relative;
+}
+
+.double-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* Wizard option buttons: large tap targets, radio-like selection state. */
+.option-btn {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--line);
+  background: var(--card);
+  padding: 0.75rem 1rem;
+  text-align: start;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.option-btn:hover {
+  border-color: var(--green);
+  background: #f4f8f4;
+}
+
+.option-btn[aria-checked="true"] {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+/* Selection dot inside option buttons (radio semantics). */
+.option-dot {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 2px solid #9aa89d;
+  background: var(--card);
+}
+
+.option-btn[aria-checked="true"] .option-dot {
+  border-color: var(--green);
+  border-width: 5px;
+  background: var(--card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option-btn {
+    transition: none;
+  }
 }

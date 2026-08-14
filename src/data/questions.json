@@ -1,0 +1,114 @@
+{
+  "questions": [
+    {
+      "id": "q-province",
+      "key": "province",
+      "kind": "text",
+      "label": "Which province do you live in?",
+      "labelUr": "آپ کس صوبے میں رہتے ہیں؟",
+      "options": ["Punjab", "Sindh", "KPK", "Balochistan", "Islamabad", "Other"],
+      "optionsUr": ["پنجاب", "سندھ", "خیبر پختونخوا", "بلوچستان", "اسلام آباد", "دیگر"],
+      "optional": false
+    },
+    {
+      "id": "q-income",
+      "key": "income_bracket",
+      "kind": "income",
+      "label": "What is your household's monthly income?",
+      "labelUr": "آپ کے گھر کی ماہانہ آمدنی کتنی ہے؟",
+      "options": ["Under Rs 25,000", "Rs 25,000 to 60,000", "Rs 60,000 to 100,000", "Over Rs 100,000", "Prefer not to say"],
+      "optionsUr": ["25,000 روپے سے کم", "25,000 سے 60,000 روپے", "60,000 سے 100,000 روپے", "100,000 روپے سے زیادہ", "بتانا نہیں چاہتے"],
+      "optional": false
+    },
+    {
+      "id": "q-size",
+      "key": "household_size",
+      "kind": "size",
+      "label": "How many people live in your household?",
+      "labelUr": "آپ کے گھر میں کتنے لوگ رہتے ہیں؟",
+      "options": ["1", "2", "3", "4", "5", "6 or more"],
+      "optionsUr": ["1", "2", "3", "4", "5", "6 یا زیادہ"],
+      "optional": false
+    },
+    {
+      "id": "q-women",
+      "key": "female_widow",
+      "kind": "text",
+      "label": "Which describes the adult women in your household?",
+      "labelUr": "آپ کے گھر کی بالغ خواتین کے بارے میں کون سا بیان درست ہے؟",
+      "options": ["An adult woman", "A widow", "No"],
+      "optionsUr": ["ایک بالغ عورت", "ایک بیوہ", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-school",
+      "key": "kids_in_school",
+      "kind": "text",
+      "label": "Are the children in your household enrolled in school?",
+      "labelUr": "کیا آپ کے گھر کے بچے اسکول میں داخل ہیں؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-preg",
+      "key": "pregnant_lactating",
+      "kind": "text",
+      "label": "Is anyone in your household pregnant or nursing?",
+      "labelUr": "کیا آپ کے گھر میں کوئی حاملہ یا دودھ پلانے والی ہے؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-disability",
+      "key": "disability",
+      "kind": "text",
+      "label": "Does anyone in your household have a disability?",
+      "labelUr": "کیا آپ کے گھر میں کسی کو معذوری ہے؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-job",
+      "key": "formal_employment",
+      "kind": "text",
+      "label": "Does anyone in your household have a formal (registered) job?",
+      "labelUr": "کیا آپ کے گھر میں کسی کے پاس باقاعدہ (رجسٹرڈ) ملازمت ہے؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-age",
+      "key": "age_over_60",
+      "kind": "text",
+      "label": "Is anyone in your household aged 60 or older?",
+      "labelUr": "کیا آپ کے گھر میں کوئی 60 سال یا اس سے زیادہ عمر کا ہے؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-farmer",
+      "key": "farmer_land",
+      "kind": "text",
+      "label": "Does your household farm land?",
+      "labelUr": "کیا آپ کا گھرانہ زمین کاشت کرتا ہے؟",
+      "options": ["Yes", "No"],
+      "optionsUr": ["جی ہاں", "نہیں"],
+      "optional": false
+    },
+    {
+      "id": "q-nser",
+      "key": "nser_checked",
+      "kind": "text",
+      "label": "Have you checked your family's NSER poverty score?",
+      "labelUr": "کیا آپ نے اپنے خاندان کا این ایس ای آر غربت اسکور چیک کیا ہے؟",
+      "options": ["Yes, we are registered", "No, not yet", "Not sure"],
+      "optionsUr": ["جی ہاں، ہم رجسٹرڈ ہیں", "نہیں، ابھی نہیں", "معلوم نہیں"],
+      "optional": true
+    }
+  ]
+}
