@@ -9,8 +9,9 @@ MOTION 1. Light-only theme (contract R-21 reason on file).
   and trustworthy to a Pakistani audience, and passes WCAG on off-white.
 - Off-white #FAF9F6 page background: warm paper tone, not sterile white;
   keeps the palette from feeling like a generic SaaS shell.
-- Gold #C9A227 accent ONLY as motif numeral, star, and focus ring on green:
-  contrast is too low on white for text, so it is never used as body text.
+- Gold #C9A227 accent ONLY as emphasis on deep green (focus ring, value
+  callout): contrast is too low on white for text, so it is never used as
+  body text.
 - Status badge pairs are the contract's own WCAG-checked values; the badge
   is dot + label (a real status label, not a capsule, R-09).
 
@@ -20,11 +21,8 @@ MOTION 1. Light-only theme (contract R-21 reason on file).
 - Noto Nastaliq Urdu for Urdu mode: the script of the audience, the identity
   itself; the toggle switches font + direction (RTL) together.
 
-## Identity motif
-- The "79" green chip with gold numeral + gold star: one compact lockup that
-  carries the independence motif (gold on green passes contrast for large
-  text). Used in hero, results header, and the star repeats in header/footer.
-- Green/gold double rule under header and above footer: the motif line,
+## Identity
+- Green/gold double rule under header and above footer: the brand line,
   framing every screen, zero illustration needed (R-22).
 
 ## Layout / rhythm
@@ -37,8 +35,8 @@ MOTION 1. Light-only theme (contract R-21 reason on file).
 
 ## Components
 - Option buttons are large (min 44px tap target, R-03) full-width cards with
-  a selection dot: a radio-like mental model without custom keyboard
-  handling, plain buttons keep Tab/Enter free.
+  a selection dot: radio semantics (radiogroup/radio roles), arrow keys move
+  the selection, Enter and Space select, roving tabindex keeps one Tab stop.
 - Progress bar fills as questions are answered: state feedback, not
   decoration; no animation beyond a 120ms border/background color change on
   hover/select (MOTION 1: hover/focus states only).

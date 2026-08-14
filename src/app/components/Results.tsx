@@ -1,6 +1,5 @@
 import type { Lang } from "@/i18n/strings";
 import { t, tFmt } from "@/i18n/strings";
-import { Motif79 } from "./Header";
 import { SchemeCard } from "./SchemeCard";
 import { formatPkr, type Scheme, type SchemeResult } from "./types";
 
@@ -32,9 +31,6 @@ export function Results({ lang, schemes, results, onRestart }: ResultsProps) {
     <section className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-3">
-            <Motif79 size="sm" />
-          </div>
           <h1 className="text-2xl font-bold text-green sm:text-3xl">{t(lang, "resultsTitle")}</h1>
           <p className="mt-2 text-lg text-ink" aria-live="polite">
             {tFmt(lang, "resultsSub", { n: cards.length, total: schemes.length })}

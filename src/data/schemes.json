@@ -229,6 +229,32 @@
           "missingReason": "Household income not confirmed"
         },
         {
+          "q": "female_widow",
+          "match": "in",
+          "value": ["A widow"],
+          "soft": true,
+          "reason": "Priority group: widow household",
+          "failReason": "No widow in the household; Zakat prioritizes widows, orphans, and disabled households",
+          "missingReason": "Household status not confirmed"
+        },
+        {
+          "q": "disability",
+          "match": "eq",
+          "value": "Yes",
+          "soft": true,
+          "reason": "Priority group: household member with disability",
+          "failReason": "No household member with a disability; Zakat prioritizes widows, orphans, and disabled households",
+          "missingReason": "Disability status not confirmed"
+        },
+        {
+          "q": "age_over_60",
+          "match": "eq",
+          "value": "No",
+          "soft": true,
+          "failReason": "Being over 60 alone does not qualify for Zakat; eligibility is verified by the local zakat council",
+          "missingReason": "Age is not a Zakat criterion; eligibility is verified by the local zakat council"
+        },
+        {
           "q": "nser_checked",
           "match": "in",
           "value": ["Yes, we are registered"],

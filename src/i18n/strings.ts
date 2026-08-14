@@ -7,17 +7,25 @@ export type Lang = "en" | "ur";
 
 const en = {
   brand: "IMDAD",
-  tagline: "Pakistan at 79",
   switchToUrdu: "اردو",
   switchToEnglish: "English",
 
-  heroKicker: "Pakistan at 79",
+  heroKicker: "Government aid, made simple",
   heroTitle: "The aid your family qualifies for, in one place.",
   heroSub:
     "Answer 11 simple questions about your household. IMDAD checks 12 government schemes, from BISP Kafalat to the Sehat Card, and shows what you may get and how to apply.",
   heroCta: "Check my benefits",
   heroNote:
     "No signup. No data leaves your phone. Scheme details are as of Aug 2026, verify at the official portal.",
+
+  voiceTitle: "Tell us in your own words",
+  voiceSub: "Describe your household. The quick check turns your words into the same results cards.",
+  voicePlaceholder: "Example: widow in Multan, three children in school, no formal job, monthly income under 25,000.",
+  voiceCta: "Check from my words",
+  voiceLoading: "Checking your situation. This takes about 30 seconds.",
+  voiceErrorTitle: "The quick check could not reach the service right now.",
+  voiceErrorBody: "Your information stays on this device. Try the step-by-step wizard instead.",
+  voiceFallback: "Use the step-by-step wizard",
 
   wizardTitle: "Check my benefits",
   wizardSub: "11 short questions. Nothing is saved anywhere.",
@@ -63,17 +71,25 @@ const en = {
 
 const ur: Record<keyof typeof en, string> = {
   brand: "امداد",
-  tagline: "پاکستان، 79 سال",
   switchToUrdu: "اردو",
   switchToEnglish: "English",
 
-  heroKicker: "پاکستان، 79 سال",
+  heroKicker: "حکومتی امداد، آسان طریقے سے",
   heroTitle: "آپ کے خاندان کے لیے حکومتی امداد، ایک ہی جگہ۔",
   heroSub:
     "اپنے گھر کے بارے میں 11 آسان سوالوں کے جواب دیں۔ امداد 12 حکومتی سکیموں کی جانچ کرتا ہے، بینظیر کفالت سے لے کر صحت کارڈ تک، اور بتاتا ہے کہ آپ کو کیا مل سکتا ہے اور درخواست کیسے دینی ہے۔",
   heroCta: "میرے فوائد چیک کریں",
   heroNote:
     "کوئی رجسٹریشن نہیں۔ کوئی ڈیٹا آپ کے فون سے باہر نہیں جاتا۔ سکیموں کی تفصیل اگست 2026 تک ہے، سرکاری پورٹل پر تصدیق کریں۔",
+
+  voiceTitle: "اپنے الفاظ میں بتائیں",
+  voiceSub: "اپنے گھر کے بارے میں لکھیں۔ فوری جانچ آپ کے الفاظ کو انہی نتائج والے کارڈز میں بدل دیتی ہے۔",
+  voicePlaceholder: "مثال: ملتان میں بیوہ، تین بچے اسکول میں، کوئی باقاعدہ ملازمت نہیں، ماہانہ آمدنی 25,000 سے کم۔",
+  voiceCta: "میرے الفاظ سے چیک کریں",
+  voiceLoading: "آپ کی صورتحال چیک ہو رہی ہے۔ اس میں تقریباً 30 سیکنڈ لگتے ہیں۔",
+  voiceErrorTitle: "فوری جانچ فی الحال سروس تک نہیں پہنچ سکی۔",
+  voiceErrorBody: "آپ کی معلومات اسی ڈیوائس پر رہتی ہیں۔ اس کے بجائے مرحلہ وار وزرڈ آزمائیں۔",
+  voiceFallback: "مرحلہ وار وزرڈ استعمال کریں",
 
   wizardTitle: "میرے فوائد چیک کریں",
   wizardSub: "11 چھوٹے سوال۔ کہیں کچھ محفوظ نہیں ہوتا۔",

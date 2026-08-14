@@ -3,6 +3,7 @@
 import { useSyncExternalStore, useState } from "react";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { VoiceSection } from "./components/VoiceSection";
 import { Wizard } from "./components/Wizard";
 import { Results } from "./components/Results";
 import { Footer } from "./components/Footer";
@@ -51,11 +52,33 @@ export default function Home() {
     setResults([]);
   }
 
+  /** Voice quick-check landed results: render the same cards as the wizard. */
+  function voiceResults(results: SchemeResult[]) {
+    setResults(results);
+    setStage("results");
+  }
+
+  /** Voice error path: land the user at the wizard, from the top. */
+  function voiceFallback() {
+    startWizard();
+    window.scrollTo({ top: 0 });
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header lang={lang} onToggleLang={toggleLang} />
 
-      {stage === "hero" && <Hero lang={lang} onStart={startWizard} />}
+      {stage === "hero" && (
+        <Hero lang={lang} onStart={startWizard}>
+          <div className="mt-8 text-start">
+            <VoiceSection
+              lang={lang}
+              onResults={voiceResults}
+              onFallback={voiceFallback}
+            />
+          </div>
+        </Hero>
+      )}
 
       {stage === "wizard" && (
         <Wizard

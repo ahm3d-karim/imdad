@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import type { Lang } from "@/i18n/strings";
 import { t, tFmt, optText } from "@/i18n/strings";
 import type { Question } from "./types";
@@ -16,6 +16,7 @@ export function Wizard({ lang, questions, onComplete, onExit }: WizardProps) {
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [error, setError] = useState(false);
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   if (questions.length === 0) {
     return (
@@ -58,6 +59,40 @@ export function Wizard({ lang, questions, onComplete, onExit }: WizardProps) {
     }
   }
 
+  /** Radio group keyboard: arrows move the selection (RTL-aware for Urdu),
+      Home/End jump. Enter and Space are handled natively by the button. */
+  function onOptionKeyDown(e: KeyboardEvent<HTMLButtonElement>, i: number) {
+    const count = q.options.length;
+    const rtl = document.documentElement.dir === "rtl";
+    let target = -1;
+    switch (e.key) {
+      case "ArrowDown":
+        target = (i + 1) % count;
+        break;
+      case "ArrowUp":
+        target = (i - 1 + count) % count;
+        break;
+      case "ArrowRight":
+        target = rtl ? (i - 1 + count) % count : (i + 1) % count;
+        break;
+      case "ArrowLeft":
+        target = rtl ? (i + 1) % count : (i - 1 + count) % count;
+        break;
+      case "Home":
+        target = 0;
+        break;
+      case "End":
+        target = count - 1;
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    const value = q.options[target];
+    choose(value);
+    optionRefs.current[target]?.focus();
+  }
+
   return (
     <section className="mx-auto max-w-xl px-4 pb-16 pt-8 sm:px-6">
       <div className="mb-6 flex items-center justify-between gap-4">
@@ -84,16 +119,25 @@ export function Wizard({ lang, questions, onComplete, onExit }: WizardProps) {
         <p className="mt-2 text-sm text-ink-soft">{t(lang, "optionalHint")}</p>
       )}
 
-      <div className="mt-6 flex flex-col gap-3">
+      <div
+        role="radiogroup"
+        aria-label={optText(lang, q.label, q.labelUr)}
+        className="mt-6 flex flex-col gap-3"
+      >
         {q.options.map((opt, i) => {
-          const value = opt;
-          const isSelected = selected === value;
+          const isSelected = selected === opt;
           return (
             <button
-              key={value}
+              key={opt}
+              ref={(el) => {
+                optionRefs.current[i] = el;
+              }}
               type="button"
-              onClick={() => choose(value)}
-              aria-pressed={isSelected}
+              role="radio"
+              aria-checked={isSelected}
+              tabIndex={isSelected || (!selected && i === 0) ? 0 : -1}
+              onClick={() => choose(opt)}
+              onKeyDown={(e) => onOptionKeyDown(e, i)}
               className="option-btn"
             >
               <span>{optText(lang, opt, q.optionsUr?.[i])}</span>

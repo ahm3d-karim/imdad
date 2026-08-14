@@ -79,6 +79,13 @@ missing criteria, and the cap. De-duplicated, max 6 per card.
   (Sehat Sahulat, Zakat, Mazdoor Card, Roshan Gharana).
 - No live NSER lookup: the 8171 check is an apply step, never an automatic
   pass. A household answering "Not yet" is never told it is eligible on NSER.
+- Zakat has NO age criterion (real-world: provincial zakat councils are
+  means-tested, prioritizing widows, orphans, and disabled households). The
+  zakat entry therefore treats `age_over_60` as a soft, non-qualifying
+  signal: over-60 alone can never produce a status above `check`, and the
+  card explains that need is verified by the local zakat council. Widow and
+  disability are soft priority signals that strengthen the case but never
+  lift the `check` cap.
 
 ## Verification
 

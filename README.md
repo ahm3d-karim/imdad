@@ -42,7 +42,7 @@ official portals instead.
 - Pure client-side static JSON rules engine: no auth, no database, no
   backend API
 - English-first UI with a working Urdu toggle (Noto Nastaliq Urdu)
-- Independence-day design language: deep green, off-white, gold, "79" motif
+- Design language: deep green, off-white, gold accent
 
 ## Run it locally
 

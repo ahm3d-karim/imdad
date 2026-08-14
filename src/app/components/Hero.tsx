@@ -1,22 +1,16 @@
 import type { Lang } from "@/i18n/strings";
 import { t } from "@/i18n/strings";
-import { Motif79, Star } from "./Header";
 
 interface HeroProps {
   lang: Lang;
   onStart: () => void;
+  children?: React.ReactNode;
 }
 
-export function Hero({ lang, onStart }: HeroProps) {
+export function Hero({ lang, onStart, children }: HeroProps) {
   return (
     <section className="mx-auto max-w-3xl px-4 pb-16 pt-12 text-center sm:px-6 sm:pt-16">
-      <div className="mb-6 flex flex-col items-center gap-3">
-        <Motif79 />
-        <p className="flex items-center gap-2 text-base text-ink-soft">
-          <Star className="h-3.5 w-3.5 text-gold" />
-          {t(lang, "heroKicker")}
-        </p>
-      </div>
+      <p className="mb-6 text-base text-ink-soft">{t(lang, "heroKicker")}</p>
 
       <h1 className="mx-auto max-w-2xl text-3xl font-bold leading-tight tracking-tight text-green sm:text-4xl">
         {t(lang, "heroTitle")}
@@ -25,6 +19,8 @@ export function Hero({ lang, onStart }: HeroProps) {
       <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink">
         {t(lang, "heroSub")}
       </p>
+
+      {children}
 
       <div className="mt-8">
         <button
