@@ -1,113 +1,43 @@
-# IMDAD (امداد)
+# IMDAD: built in 2 hours, placed top 5 at GDG Chai Aur Code
 
-> The single door to every government benefit scheme the state owes you.
+امداد (IMDAD) means "help" in Urdu. This app tells a Pakistani family which government benefits they qualify for, in about two minutes, in Urdu or English.
 
-**Live app: https://imdad-beta.vercel.app**
+**Status: ARCHIVED.** This repo is the frozen v1 snapshot: the exact codebase submitted at the GDG Chai Aur Code hackathon (Aug 14, 2026, theme "Pakistan @ 79"), built in under 2 hours from theme reveal to repo submission, placed top 5. Active development continues at [ahm3d-karim/imdad-v2](https://github.com/ahm3d-karim/imdad-v2).
 
-IMDAD ("aid" in Urdu) is a web app that tells any household in Pakistan
-which government benefit schemes they qualify for, and exactly how to
-apply for each one. Built for GDG Code 2026, theme: Pakistan @ 79.
+Live: https://imdad-beta.vercel.app (serves this v1 until v2 ships)
 
----
-
-## The problem
-
-Benefit non-take-up. Pakistan's social protection is fragmented across
-federal and provincial programs: BISP Kafalat, Taleem Wazaif, Nashonuma,
-Sehat Sahulat Card, Zakat, Punjab Nigehban, Himmat Card, Kisan Card, EOBI
-pension, Mazdoor Card, Endowment Fund, Roshan Gharana. Each scheme has its
-own portal, its own SMS code, its own office, its own paperwork.
-
-A poor family has no practical way to learn what they qualify for. The
-result: millions of rupees in government aid go unclaimed every year.
-This is an information-asymmetry market failure in public policy, and it
-is fixable with one URL.
+![IMDAD landing page](docs/imdad-v1-landing.png)
 
 ## What it does
 
-- **11-question wizard**: province, income, household size, widow/female
-  member, kids in school, pregnancy, disability, employment, age, farmer,
-  NSER status. One question per screen, works on a $50 phone.
-- **Urdu voice-of-user path**: describe your situation in plain Urdu
-  ("meri biwi ka intiqal ho gaya hai, teen bachay school jaate hain...")
-  and an LLM extracts your answers, runs the same engine, and replies with
-  a plain-Urdu summary. The LLM never decides eligibility: it only
-  translates. Every call still comes from the deterministic rules engine.
-- **Results per scheme**: benefit + approximate annual value in PKR, a
-  confidence badge, and the exact apply path (portal link, 8171 SMS,
-  office, documents required).
-- **Honest confidence model**:
-  - `ELIGIBLE` matches published criteria
-  - `LIKELY` matches on proxies, verify at the office
-  - `CHECK` borderline, see the portal
-- Every card carries a "criteria as of Aug 2026, verify at the portal"
-  stamp. No invented numbers, no fake claims: amounts are real and
-  sourced, or they are not shown.
-- **English-first UI with a full Urdu toggle** (Noto Nastaliq Urdu, RTL,
-  persisted). Designed for low-literacy users: big text, plain language,
-  keyboard accessible, WCAG AA contrast throughout.
-- **12 schemes, 8 deep**: BISP Kafalat, Taleem Wazaif, Nashonuma, Sehat
-  Sahulat Card, Zakat, Nigehban, Himmat Card, Kisan Card, EOBI, Mazdoor
-  Card, Punjab Endowment Fund, Roshan Gharana solar.
+- An 11-question wizard (income, province, household size, school enrollment, disability, job, farming, NSER status...) that returns a card for each of 12 government schemes
+- Each card shows an ELIGIBLE / LIKELY / CHECK verdict, what to apply for, the annual value, and the official source
+- A free-text check: describe your situation in plain words, an LLM extracts the details, and the same rules engine evaluates. The LLM never decides eligibility, it only fills the form
+- Full Urdu (right-to-left) and English, with a live toggle
+
+The 12 schemes: BISP Kafalat, Taleem Wazaif, Nashonuma, Sehat Sahulat, Zakat, Himmat Card, Kissan Card, EOBI, Nigehban, Mazdoor Card, PEEF, Roshan Gharana.
+
+## The 2-hour build
+
+Theme revealed around 9pm on Independence Day night. Repo submitted before 11pm. One human orchestrator, four AI agents in parallel (frontend, logic/data, content, QA). No agent talked to another agent: coordination was files only, a task board, append-only status logs, and a contract file that defined every data shape before code was written.
+
+The delivery gate before anything counted: no invented stats, contrast-checked, keyboard navigable, no dead controls, an anti-slop scan, and EN + UR verified end to end.
+
+It was not clean. Three agents sat blocked for an hour because the brief file was empty. Two built the same types file in different folders. The domain we wanted belonged to someone else's blood donation app, so this ships as imdad-beta. The demo persona at submission: a widow in Multan, income under Rs 25,000, kids in school, 8 cards, Rs 160,000 a year if all confirmed.
 
 ## Stack
 
-- Next.js (App Router) + Tailwind CSS, deployed on Vercel
-- Static JSON rules engine (`src/lib/engine.ts` + `src/data/schemes.json`)
-  with no auth, no database, no lock-in
-- One server route: `POST /api/assess` (optional LLM extraction, env-gated:
-  app works fully without it)
-- Design: deep green #01411C, off-white, gold accent; independence-era
-  identity without cliche
+Next.js (App Router), TypeScript, a pure deterministic rules engine (src/lib/engine.ts), a serverless LLM extraction route (src/app/api/assess), deployed on Vercel.
 
-## Run it locally
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000. The wizard works without any configuration. The free-text LLM check needs LLM_BASE_URL, LLM_MODEL and LLM_API_KEY in .env.local (see .env.example).
 
-Optional LLM path (the Urdu textarea). Without these, the feature hides
-gracefully and the wizard carries the app:
+## Why it is archived
 
-```bash
-cp .env.example .env.local  # or create it:
-# LLM_API_KEY=your_key
-# LLM_BASE_URL=https://opencode.ai/zen/go/v1
-# LLM_MODEL=deepseek-v4-flash
-```
-
-Production build:
-
-```bash
-npm run build
-npm run start
-```
-
-## Repo layout
-
-- `src/app/` single route `/` (landing, wizard, results, client-side state)
-- `src/app/components/` wizard, results, scheme cards, voice section
-- `src/app/api/assess/` LLM extraction route (optional)
-- `src/i18n/` EN/UR copy maps, language store
-- `src/data/` schemes.json, questions.json (the rules data, all real)
-- `src/lib/` engine.ts, types.ts (the matching engine)
-
-## Demo path
-
-Try this persona in the wizard (or the Urdu textarea):
-
-> Widow in Multan, 3 children in school, no formal job, household income
-> under Rs 25,000 a month.
-
-Expected outcome: 8 scheme cards (Kafalat eligible, Sehat Sahulat Card
-eligible, Taleem/Nigehban/Mazdoor/Endowment likely, Zakat and Roshan
-Gharana check), combined potential roughly Rs 160,000 per year.
-
-## Links
-
-- Live app: https://imdad-beta.vercel.app
-- Repository: https://github.com/ahm3d-karim/imdad
-- Built with: Next.js, Tailwind, Vercel. GDG Code 2026.
+v1 was built to win a hackathon. v2 is built to be used: the rules get province-level correctness and tests, the links get fixed, the LLM route gets rate limits and a cache, and the reach gets a WhatsApp front door. Follow along at [ahm3d-karim/imdad-v2](https://github.com/ahm3d-karim/imdad-v2).
